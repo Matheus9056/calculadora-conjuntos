@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de conjuntos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Calculadora de conjuntos</h1>
+<p class="sub">Digite os elementos separados por vírgula, ponto e vírgula ou espaço. Repetidos são ignorados.</p>
+
+<section class="card">
+  <div class="inputs">
+    <div><label class="a" for="inA">Conjunto A</label><input id="inA" value="1, 2, 3, 4, 5" autocomplete="off"></div>
+    <div><label class="b" for="inB">Conjunto B</label><input id="inB" value="4, 5, 6, 7" autocomplete="off"></div>
+    <div class="u"><label for="inU">Universo U (opcional)</label><input id="inU" placeholder="Vazio: usa A ∪ B" autocomplete="off"><div class="hint" id="uHint"></div></div>
+  </div>
+  <div class="ops" id="ops" role="group" aria-label="Operação"></div>
+  <div class="stage">
+    <div>
+      <p class="res-name" id="resName"></p>
+      <p class="res-set" id="resSet"></p>
+      <p class="card-n" id="resN"></p>
+      <div class="props" id="props"></div>
+    </div>
+    <svg id="venn" viewBox="0 0 400 260" role="img" aria-label="Diagrama de Venn"></svg>
+  </div>
+</section>
+
+<section class="card" style="margin-top:14px">
+  <table>
+    <thead><tr><th>Operação</th><th>Resultado</th><th>|·|</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
