@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mundo dos Conjuntos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root {
+  --fundo: #f4f6fc;
+  --fundo2: #fff;
+  --tinta: #1c2040;
+  --texto: var(--tinta);
+  --azul: #3d5afe;
+  --amarelo: #ffc93c;
+  --verde: #1f9d6a;
+  --vermelho: #d93a43;
+  --borda: #d9dff2;
+  --borda2: #d9dff2;
+  --certa: #e4f6ee;
+  --errada: #fdeaea;
+}
+:root:has(#dark-toggle:checked) {
+  --fundo: #121212;
+  --fundo2: #1a1a1a;
+  --texto: #f0f0f0;
+  --borda2: #222;
+  --certa: #212925;
+  --errada: #362b2b;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Nunito", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+header {
+  background: var(--tinta);
+  color: #fff;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+header h1 {
+  font-size: 1.5rem;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+nav label {
+  margin-right: 10px;
+  font-size: 20px;
+  background: none;
+  border: 2px solid;
+  border-radius: 999px;
+  padding: 0 5px;
+  cursor: pointer;
+}
+.icone-sol {
+  display: none;
+}
+#dark-toggle:checked + .dark-btn .icone-lua {
+  display: none;
+}
+#dark-toggle:checked + .dark-btn .icone-sol {
+  display: inline;
+}
+.dark-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+#dark-toggle:focus-visible + .dark-btn {
+  outline: 2px solid #4c9ffe;
+  outline-offset: 2px;
+}
+.nav-btn {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #ffffff55;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+.nav-btn.ativo {
+  background: var(--amarelo);
+  color: var(--tinta);
+  border-color: var(--amarelo);
+}
+
+main {
+  flex: 1;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+.tela {
+  display: none;
+}
+.tela.ativa {
+  display: block;
+}
+.intro {
+  max-width: 60ch;
+}
+
+.tema {
+  background: var(--fundo2);
+  border: 1px solid var(--borda);
+  border-left: 8px solid var(--azul);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+.tema.pert {
+  border-left-color: var(--amarelo);
+}
+.tema.oper {
+  border-left-color: var(--verde);
+}
+.tema p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.btn {
+  background: var(--azul);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.7rem 1.3rem;
+  font:
+    700 1rem "Nunito",
+    sans-serif;
+  cursor: pointer;
+}
+.btn.sec {
+  background: #fff;
+  color: var(--azul);
+  border: 2px solid var(--azul);
+}
+.btn:hover {
+  filter: brightness(1.08);
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+/* Quiz */
+.progresso {
+  height: 10px;
+  background: var(--borda2);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.progresso div {
+  height: 100%;
+  background: var(--azul);
+  transition: width 0.3s;
+}
+.etiqueta {
+  display: inline-block;
+  background: var(--amarelo);
+  color: var(--tinta);
+  border-radius: 99px;
+  padding: 0.1rem 0.7rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+.opcao {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--texto);
+  background: var(--fundo2);
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0;
+  font: inherit;
+  cursor: pointer;
+}
+.opcao:hover:not(:disabled) {
+  border-color: var(--azul);
+}
+.opcao.certa {
+  border-color: var(--verde);
+  background: var(--certa);
+}
+.opcao.errada {
+  border-color: var(--vermelho);
+  background: var(--errada);
+}
+.explicacao {
+  background: var(--fundo2);
+  border: 1px dashed var(--borda);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+.placar {
+  font-family: "Fredoka", sans-serif;
+  font-size: 3rem;
+  margin: 0.5rem 0;
+}
+
+/* Calculadora */
+.campos {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+label {
+  font-weight: 700;
+  display: block;
+}
+input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+.linha {
+  background: #fff;
+  color: #121212;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  margin: 0.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  justify-content: space-between;
+}
+.linha span:first-child {
+  font-weight: 700;
+}
+.verdadeiro {
+  color: var(--verde);
+  font-weight: 700;
+}
+.falso {
+  color: var(--vermelho);
+  font-weight: 700;
+}
+.aviso {
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+footer {
+  width: 100%;
+  background-color: #5e6383;
+  text-align: center;
+  border: 2px, none, #41445a;
+  border-top-style: solid;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: #dee4ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ===== Calculadora de conjuntos (com diagrama de Venn) ===== */
+:root {
+  --a: #0e8a8c;
+  --b: #d9731a;
+  --hi: #6d5bd0;
+  --hit: #ece9fb;
+  --mute: #5d6685;
+  --linha: #d5dae8;
+}
+:root:has(#dark-toggle:checked) {
+  --a: #3cc5c7;
+  --b: #f0963f;
+  --hi: #9b8cf5;
+  --hit: #2a2f5a;
+  --mute: #a0a0a0;
+  --linha: #3a3a3a;
+}
+#calc .card {
+  background: var(--fundo2);
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  padding: 1.1rem;
+}
+#calc .inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+#calc .inputs .u { grid-column: 1 / -1; }
+#calc label { margin-bottom: 0.4rem; }
+#calc label.a { color: var(--a); }
+#calc label.b { color: var(--b); }
+#calc input { font: 1.05rem ui-monospace, Menlo, Consolas, monospace; color: #1c2040; margin-top: 0; }
+#calc .hint { font-size: 0.8rem; color: var(--mute); margin-top: 0.25rem; }
+#calc .ops { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+#calc .ops button {
+  font: 700 0.9rem "Nunito", system-ui, sans-serif;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--linha);
+  background: var(--fundo);
+  color: var(--texto);
+  cursor: pointer;
+}
+#calc .ops button[aria-pressed="true"] { background: var(--hi); border-color: var(--hi); color: #fff; }
+#calc .stage { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0.9rem; margin-top: 0.9rem; }
+#calc .res-name { font-weight: 700; font-size: 0.9rem; color: var(--mute); }
+#calc .res-set { font: 1.4rem/1.4 ui-monospace, Menlo, Consolas, monospace; word-break: break-word; margin: 0.4rem 0 0.25rem; }
+#calc .card-n { font-size: 0.9rem; color: var(--mute); }
+#calc svg { width: 100%; height: auto; display: block; }
+#calc .venn-bg { fill: var(--fundo2); }
+#calc .venn-frame { fill: none; stroke: var(--linha); stroke-width: 2; }
+#calc .circ { fill: none; stroke-width: 3; }
+#calc .lab { font: 700 20px "Nunito", system-ui, sans-serif; }
+#calc table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+#calc th, #calc td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--linha); vertical-align: top; }
+#calc th { font-size: 0.85rem; color: var(--mute); }
+#calc td.s { font-family: ui-monospace, Menlo, Consolas, monospace; word-break: break-word; }
+#calc .props { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+#calc .props span { font-size: 0.85rem; padding: 0.3rem 0.6rem; border-radius: 8px; background: var(--hit); }
+#calc .props span.no { background: transparent; border: 1px dashed var(--linha); color: var(--mute); }
+#calc .err { color: var(--vermelho); font-size: 0.85rem; }
+@media (max-width: 700px) {
+  #calc .inputs, #calc .stage { grid-template-columns: 1fr; }
+}
+
+</style>
+  </head>
+  <body>
+    <header>
+      <h1>Mundo dos Conjuntos</h1>
+      <nav>
+        <input type="checkbox" id="dark-toggle" class="dark-toggle" />
+        <label for="dark-toggle" class="dark-btn" aria-label="Alternar modo escuro">
+          <span class="icone-lua">🌙</span>
+          <span class="icone-sol">☀️</span>
+        </label>
+        <button class="nav-btn ativo" data-tela="inicio">Início</button>
+        <button class="nav-btn" data-tela="quiz">Quiz</button>
+        <button class="nav-btn" data-tela="calc">Calculadora</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- TELA 1: INÍCIO (resumo da teoria). Cada pessoa edita o texto do seu tema. -->
+      <section id="inicio" class="tela ativa">
+        <h2>Aprenda e depois teste</h2>
+        <p class="intro">Leia o resumo de cada tema, jogue o quiz e use a calculadora para conferir suas contas.</p>
+
+        <article class="tema tipos">
+          <h3>Conjuntos e seus tipos</h3>
+          <p>
+            Um conjunto é uma coleção de elementos, como A = {1, 2, 3}. Ele pode ser <b>vazio</b> (∅, sem elementos), <b>unitário</b> (um só elemento), <b>finito</b> (dá pra contar os elementos) ou
+            <b>infinito</b> (não acaba).
+          </p>
+        </article>
+
+        <article class="tema pert">
+          <h3>Pertinência e continência</h3>
+          <p>
+            <b>Pertinência</b> liga elemento e conjunto: 2 ∈ A (2 pertence a A). <b>Continência</b> liga dois conjuntos: {1, 2} ⊂ A (está contido em A). Um conjunto com n elementos tem 2ⁿ
+            subconjuntos.
+          </p>
+        </article>
+
+        <article class="tema oper">
+          <h3>Operações entre conjuntos</h3>
+          <p>
+            <b>União</b> (A ∪ B): tudo que está em A ou em B. <b>Interseção</b> (A ∩ B): o que está nos dois. <b>Diferença</b> (A − B): o que está em A e não está em B. <b>Complementar</b>: o que
+            falta em A para chegar ao conjunto universo.
+          </p>
+        </article>
+
+        <div class="acoes">
+          <button class="btn" data-ir="quiz">Jogar o quiz</button>
+          <button class="btn sec" data-ir="calc">Abrir a calculadora</button>
+        </div>
+      </section>
+
+      <!-- TELA 2: QUIZ (as perguntas ficam em script.js) -->
+      <section id="quiz" class="tela">
+        <div id="quiz-area"></div>
+      </section>
+
+      <!-- TELA 3: CALCULADORA -->
+      <section id="calc" class="tela">
+        <h2>Calculadora de conjuntos</h2>
+        <p class="intro">Digite os elementos separados por vírgula, ponto e vírgula ou espaço. Repetidos são ignorados.</p>
+
+        <div class="card">
+          <div class="inputs">
+            <div><label class="a" for="inA">Conjunto A</label><input id="inA" value="1, 2, 3, 4, 5" autocomplete="off" /></div>
+            <div><label class="b" for="inB">Conjunto B</label><input id="inB" value="4, 5, 6, 7" autocomplete="off" /></div>
+            <div class="u">
+              <label for="inU">Universo U (opcional)</label>
+              <input id="inU" placeholder="Vazio: usa A ∪ B" autocomplete="off" />
+              <div class="hint" id="uHint"></div>
+            </div>
+          </div>
+          <div class="ops" id="ops" role="group" aria-label="Operação"></div>
+          <div class="stage">
+            <div>
+              <p class="res-name" id="resName"></p>
+              <p class="res-set" id="resSet"></p>
+              <p class="card-n" id="resN"></p>
+              <div class="props" id="props"></div>
+            </div>
+            <svg id="venn" viewBox="0 0 400 260" role="img" aria-label="Diagrama de Venn"></svg>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 14px">
+          <table>
+            <thead><tr><th>Operação</th><th>Resultado</th><th>|·|</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Modelagem e Simulação Matemática</div>
+      <div>Yan Marques Soares, Diego Santos Oliveira, Matheus de Jesus Nascimento, Heiner Robert Santos Saraiva, Poliana Vitória Silva de Jesus</div>
+    </footer>
+    <script>
+/* ========== NAVEGAÇÃO ENTRE TELAS ========== */
+function mostrarTela(id) {
+  document.querySelectorAll(".tela").forEach(t => t.classList.toggle("ativa", t.id === id));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("ativo", b.dataset.tela === id));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => mostrarTela(b.dataset.tela)));
+document.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", () => mostrarTela(b.dataset.ir)));
+
+/* ========== QUIZ ==========
+   PARA ADICIONAR PERGUNTAS: copie um bloco { ... } e mude os textos.
+   - tema: "Tipos", "Pertinência e continência" ou "Operações"
+   - correta: posição da resposta certa em "opcoes" (começa em 0)  */
+const PERGUNTAS = [
+  { tema: "Tipos", texto: "Qual dos conjuntos abaixo é vazio?",
+    opcoes: ["{0}", "{x ∈ ℕ | x < 0}", "{∅}", "{1}"], correta: 1,
+    explicacao: "Não existe número natural menor que 0, então o conjunto não tem elementos. {0} e {∅} têm um elemento cada." },
+  { tema: "Tipos", texto: "O conjunto A = {7} é classificado como:",
+    opcoes: ["Vazio", "Unitário", "Infinito", "Universo"], correta: 1,
+    explicacao: "Conjunto unitário tem exatamente um elemento." },
+  { tema: "Tipos", texto: "Qual dos conjuntos é infinito?",
+    opcoes: ["Vogais do alfabeto", "{1, 2, 3}", "Números naturais pares", "{x ∈ ℕ | x < 10}"], correta: 2,
+    explicacao: "Sempre existe um próximo número par, então a lista nunca termina." },
+
+  { tema: "Pertinência e continência", texto: "Se A = {1, 2, 3}, qual afirmação é verdadeira?",
+    opcoes: ["2 ∈ A", "{2} ∈ A", "2 ⊂ A", "4 ∈ A"], correta: 0,
+    explicacao: "2 é elemento de A, então 2 ∈ A. Já {2} é um conjunto: o certo seria {2} ⊂ A." },
+  { tema: "Pertinência e continência", texto: "O símbolo ⊂ (está contido) relaciona:",
+    opcoes: ["Elemento e conjunto", "Dois conjuntos", "Dois elementos", "Número e letra"], correta: 1,
+    explicacao: "⊂ compara conjuntos. Para elemento e conjunto usamos ∈ ou ∉." },
+  { tema: "Pertinência e continência", texto: "Quantos subconjuntos tem um conjunto com 3 elementos?",
+    opcoes: ["3", "6", "8", "9"], correta: 2,
+    explicacao: "Um conjunto com n elementos tem 2ⁿ subconjuntos. Aqui, 2³ = 8." },
+
+  { tema: "Operações", texto: "Sendo A = {1, 2, 3} e B = {3, 4}, quanto é A ∪ B?",
+    opcoes: ["{3}", "{1, 2}", "{1, 2, 3, 4}", "{1, 2, 4}"], correta: 2,
+    explicacao: "A união junta todos os elementos de A e de B, sem repetir." },
+  { tema: "Operações", texto: "Com A = {1, 2, 3} e B = {3, 4}, quanto é A ∩ B?",
+    opcoes: ["{3}", "{1, 2, 3, 4}", "{4}", "∅"], correta: 0,
+    explicacao: "A interseção tem só o que está nos dois conjuntos: o 3." },
+  { tema: "Operações", texto: "Com A = {1, 2, 3} e B = {3, 4}, quanto é A − B?",
+    opcoes: ["{4}", "{1, 2}", "{3}", "{1, 2, 4}"], correta: 1,
+    explicacao: "A − B é o que está em A e não está em B." }
+];
+
+let atual = 0, pontos = 0, respondeu = false;
+const acertosPorTema = {};
+const areaQuiz = document.getElementById("quiz-area");
+
+function criar(tag, classe, texto) {
+  const el = document.createElement(tag);
+  if (classe) el.className = classe;
+  if (texto !== undefined) el.textContent = texto;
+  return el;
+}
+
+function mostrarPergunta() {
+  const p = PERGUNTAS[atual];
+  respondeu = false;
+  areaQuiz.innerHTML = "";
+
+  const barra = criar("div", "progresso");
+  const preenchido = criar("div");
+  preenchido.style.width = (atual / PERGUNTAS.length * 100) + "%";
+  barra.appendChild(preenchido);
+  areaQuiz.appendChild(barra);
+
+  areaQuiz.appendChild(criar("span", "etiqueta", p.tema));
+  areaQuiz.appendChild(criar("h2", "", `Pergunta ${atual + 1} de ${PERGUNTAS.length}`));
+  areaQuiz.appendChild(criar("p", "", p.texto));
+
+  const caixa = criar("div");
+  p.opcoes.forEach((texto, i) => {
+    const b = criar("button", "opcao", texto);
+    b.addEventListener("click", () => responder(i, caixa));
+    caixa.appendChild(b);
+  });
+  areaQuiz.appendChild(caixa);
+}
+
+function responder(escolha, caixa) {
+  if (respondeu) return;
+  respondeu = true;
+  const p = PERGUNTAS[atual];
+  const botoes = caixa.querySelectorAll(".opcao");
+  botoes.forEach((b, i) => {
+    b.disabled = true;
+    if (i === p.correta) b.classList.add("certa");
+  });
+  acertosPorTema[p.tema] = acertosPorTema[p.tema] || { acertos: 0, total: 0 };
+  acertosPorTema[p.tema].total++;
+  if (escolha === p.correta) {
+    pontos++;
+    acertosPorTema[p.tema].acertos++;
+  } else {
+    botoes[escolha].classList.add("errada");
+  }
+  areaQuiz.appendChild(criar("div", "explicacao", (escolha === p.correta ? "Certo! " : "Quase. ") + p.explicacao));
+  const prox = criar("button", "btn", atual === PERGUNTAS.length - 1 ? "Ver resultado" : "Próxima pergunta");
+  prox.addEventListener("click", () => { atual++; atual < PERGUNTAS.length ? mostrarPergunta() : mostrarResultado(); });
+  areaQuiz.appendChild(prox);
+}
+
+function mostrarResultado() {
+  areaQuiz.innerHTML = "";
+  areaQuiz.appendChild(criar("h2", "", "Resultado final"));
+  areaQuiz.appendChild(criar("div", "placar", `${pontos} / ${PERGUNTAS.length}`));
+  Object.entries(acertosPorTema).forEach(([tema, r]) => {
+    const l = criar("div", "linha");
+    l.appendChild(criar("span", "", tema));
+    l.appendChild(criar("span", "", `${r.acertos} de ${r.total}`));
+    areaQuiz.appendChild(l);
+  });
+  const again = criar("button", "btn", "Jogar de novo");
+  again.style.marginTop = "1rem";
+  again.addEventListener("click", reiniciar);
+  areaQuiz.appendChild(again);
+}
+
+function reiniciar() {
+  atual = 0; pontos = 0;
+  Object.keys(acertosPorTema).forEach(k => delete acertosPorTema[k]);
+  mostrarPergunta();
+}
+reiniciar();
+
+/* ========== CALCULADORA DE CONJUNTOS (com diagrama de Venn) ========== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const parse = s => { const seen=new Set(); s.split(/[,;\s]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>seen.add(x)); return [...seen]; };
+  const sortFn = (a,b) => { const na=Number(a), nb=Number(b); return (!isNaN(na)&&!isNaN(nb)) ? na-nb : a.localeCompare(b,'pt-BR'); };
+  const fmt = arr => arr.length ? '{ ' + [...arr].sort(sortFn).join(', ') + ' }' : '∅';
+
+  const OPS = [
+    {id:'uniao',   n:'A ∪ B',   t:'União',                 f:(A,B)=>[...new Set([...A,...B])]},
+    {id:'inter',   n:'A ∩ B',   t:'Interseção',            f:(A,B)=>A.filter(x=>B.includes(x))},
+    {id:'amb',     n:'A − B',   t:'Diferença A − B',       f:(A,B)=>A.filter(x=>!B.includes(x))},
+    {id:'bma',     n:'B − A',   t:'Diferença B − A',       f:(A,B)=>B.filter(x=>!A.includes(x))},
+    {id:'sim',     n:'A Δ B',   t:'Diferença simétrica',   f:(A,B)=>[...A.filter(x=>!B.includes(x)),...B.filter(x=>!A.includes(x))]},
+    {id:'ca',      n:'Aᶜ',      t:'Complemento de A em U', f:(A,B,U)=>U.filter(x=>!A.includes(x))},
+    {id:'cb',      n:'Bᶜ',      t:'Complemento de B em U', f:(A,B,U)=>U.filter(x=>!B.includes(x))},
+    {id:'cart',    n:'A × B',   t:'Produto cartesiano',    f:(A,B)=>{const r=[];A.forEach(a=>B.forEach(b=>r.push('('+a+', '+b+')')));return r;}, raw:true},
+    {id:'pa',      n:'P(A)',    t:'Conjunto das partes de A', f:(A)=>{ if(A.length>6) return null; const r=[]; for(let m=0;m<(1<<A.length);m++){ r.push('{'+A.filter((_,i)=>m>>i&1).join(', ')+'}'); } return r.map(x=>x==='{}'?'∅':x); }, raw:true}
+  ];
+  let current = 'uniao';
+
+  const ops = $('ops');
+  OPS.forEach(o => {
+    const b = document.createElement('button');
+    b.type='button'; b.textContent=o.n; b.title=o.t; b.dataset.id=o.id; b.setAttribute('aria-pressed', o.id===current);
+    b.addEventListener('click', () => { current=o.id; render(); });
+    ops.appendChild(b);
+  });
+
+  function venn(id, hasU){
+    const NS='http://www.w3.org/2000/svg';
+    const cA='<circle cx="160" cy="130" r="80"', cB='<circle cx="240" cy="130" r="80"';
+    const hi='fill="var(--hi)" fill-opacity=".75"', bg='class="venn-bg"';
+    let body='';
+    const inter = (fill)=>`<clipPath id="cpA"><circle cx="160" cy="130" r="80"/></clipPath><circle cx="240" cy="130" r="80" clip-path="url(#cpA)" ${fill}/>`;
+    switch(id){
+      case 'uniao': body=`${cA} ${hi}/>${cB} ${hi}/>`; break;
+      case 'inter': body=inter(hi); break;
+      case 'amb': body=`${cA} ${hi}/>${cB} ${bg}/>`; break;
+      case 'bma': body=`${cB} ${hi}/>${cA} ${bg}/>`; break;
+      case 'sim': body=`${cA} ${hi}/>${cB} ${hi}/>${inter(bg)}`; break;
+      case 'ca': body=`<rect x="6" y="6" width="388" height="248" rx="10" ${hi}/>${cA} ${bg}/>`; break;
+      case 'cb': body=`<rect x="6" y="6" width="388" height="248" rx="10" ${hi}/>${cB} ${bg}/>`; break;
+      case 'cart': case 'pa': body=''; break;
+    }
+    return `<rect class="venn-frame" x="6" y="6" width="388" height="248" rx="10"/>${body}
+      <circle class="circ" cx="160" cy="130" r="80" stroke="var(--a)"/><circle class="circ" cx="240" cy="130" r="80" stroke="var(--b)"/>
+      <text class="lab" x="108" y="136" fill="var(--a)">A</text><text class="lab" x="280" y="136" fill="var(--b)">B</text>
+      <text x="16" y="30" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="var(--mute)">U</text>`;
+  }
+
+  function render(){
+    const A=parse($('inA').value), B=parse($('inB').value);
+    const uRaw=parse($('inU').value);
+    const U = uRaw.length ? [...new Set([...uRaw,...A,...B])] : [...new Set([...A,...B])];
+    const extra = uRaw.length ? U.filter(x=>!uRaw.includes(x)) : [];
+    $('uHint').textContent = extra.length ? 'Elementos de A e B fora de U foram incluídos em U: ' + extra.join(', ') : '';
+
+    ops.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.id===current));
+    const op = OPS.find(o=>o.id===current);
+    let r = op.f(A,B,U);
+    $('resName').textContent = op.t + '  ·  ' + op.n;
+    if(r===null){
+      $('resSet').innerHTML = '<span class="err">A tem mais de 6 elementos: o conjunto das partes teria mais de 64 itens.</span>';
+      $('resN').textContent='';
+    } else {
+      const shown = op.raw ? (r.length ? '{ ' + r.slice(0,200).join(', ') + (r.length>200?', …':'') + ' }' : '∅') : fmt(r);
+      $('resSet').textContent = shown;
+      $('resN').textContent = 'Cardinalidade: ' + r.length;
+    }
+    $('venn').innerHTML = venn(current);
+
+    const subAB = A.every(x=>B.includes(x)), subBA = B.every(x=>A.includes(x));
+    const disj = !A.some(x=>B.includes(x));
+    const props=[[subAB,'A ⊆ B'],[subBA,'B ⊆ A'],[subAB&&subBA,'A = B'],[disj,'A e B disjuntos']];
+    $('props').innerHTML = props.map(([ok,t])=>`<span class="${ok?'':'no'}">${t}: ${ok?'sim':'não'}</span>`).join('') + `<span>|A| = ${A.length}</span><span>|B| = ${B.length}</span>`;
+
+    $('tbody').innerHTML = OPS.map(o=>{
+      const v=o.f(A,B,U);
+      const s = v===null ? '—' : (o.raw ? (v.length ? '{ '+v.slice(0,40).join(', ')+(v.length>40?', …':'')+' }' : '∅') : fmt(v));
+      return `<tr><td>${o.n}<br><span class="hint">${o.t}</span></td><td class="s">${s}</td><td>${v===null?'—':v.length}</td></tr>`;
+    }).join('');
+  }
+
+  ['inA','inB','inU'].forEach(id=>$(id).addEventListener('input', render));
+  render();
+})();
+
+</script>
+  </body>
+</html>
